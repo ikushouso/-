@@ -6,25 +6,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#1c2f4a">
+<meta name="theme-color" content="#11161c">
 <link rel="manifest" href="m.json">
 <link rel="icon" href="i192.png">
 <link rel="apple-touch-icon" href="i192.png">
 <style>
-html,body{height:100%;margin:0;background:#1c2f4a;color:#f6f7f8;font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
-body{display:flex;flex-direction:column;overflow:hidden}
-svg{position:fixed;inset:0;width:100%;height:100%}
-#sun{transition:translate .4s ease-out}
-main{position:relative;margin:auto auto max(9vh,40px);text-align:center;padding:0 24px;width:min(420px,100%);box-sizing:border-box}
-p{margin:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#56658f;color:#f6f7f8;font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+/* Yushan from its north peak on a December morning at 6:49. While the first visit brings the data, it grows light */
+img{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;background:#56658f url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBQCdASoSACgAPrVEnUonI6MhtVQMAOAWiUAYIXqQYtxZ+sLfaKxsPn36zQJYFf+Q81ngAP5w0nMUFC/ig4N99va11pp8aB1LgBHN9RX3ymxsepsV+qCJa9kWJshSLvuuC/JdyYPZgoltAa88sT6DfVns12LZrGvMCSr9j8AIdDIAC3QAfiTbr8Km/sc7J7sBH65p+3uRY0XEAAA=) 50% 100%/cover}
+@media (min-aspect-ratio:13/20){img{object-position:50% 80%}}
+@media (min-aspect-ratio:1/1){img{object-position:50% 100%;background-image:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADwBQCdASooABYAPrFKnkmnJKKhKq344BYJQArnAGvkSKsTA3wKw6ptOYZVev22kCTBy1FwVY80EAD+WZwUzOmwvLpZMtQe9boImhUNBa8gcV/+Ltjm7Be//SXFE1H26oPcQNjtY7bbFEdpAXtrFUV03iU7fVasXzSrBLASsMuRnu37IAA+OaFhnV1Po3U+1hKWauOTNwQMOcOjuAlUKx4J/BtZrIplXW/H/W6eudl23/vKN1j8AAAA)}}
+body::after{content:"";position:fixed;inset:0;background:#0d1838;mix-blend-mode:multiply;pointer-events:none;opacity:var(--dark,0);transition:opacity .7s linear}
+p{position:fixed;z-index:1;left:50%;bottom:max(12vh,60px);translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;margin:0;padding:12px 20px;border-radius:24px;background:#11161cef;text-align:center}
+[hidden]{display:none}
 </style>
+<script>try { if (!localStorage.getItem('kanshan.v')) document.documentElement.style.setProperty('--dark', .82); } catch {}</script>
 </head>
 <body>
-<svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f4a"/><stop offset=".42" stop-color="#58718f"/><stop offset=".62" stop-color="#e2a873"/></linearGradient></defs><path fill="url(#s)" d="M0 0h400v700H0z"/><circle id="sun" cx="262" cy="330" r="26" fill="#fff3d6" style="translate:0 92px"/><path fill="#7f86a0" d="M0 418 40 404l34 10 38-26 30 14 32-30 26 22 30-34 26 20 30-10 34 26 40-14 40 24v294H0z"/><path fill="#47587a" d="M0 462 52 440l36 16 44-34 34 24 40-20 46 30 38-18 50 28 60-20v254H0z"/><path fill="#1d2b42" d="M0 540l62-32 48 20 58-36 54 30 60-22 52 28 66-18v190H0z"/></svg>
-<main><p id="t" role="status">載入中…</p></main>
+<picture><source media="(min-aspect-ratio:1/1)" srcset="dawn-l.webp"><img src="dawn-p.webp" alt="" fetchpriority="high"></picture>
+<p id="t" role="alert" hidden></p>
 <script>
 (async () => { // a small page that is there at once, brings the big one in pieces and keeps them, so that an update is a small download and it also opens without a signal
-  const $ = i => document.getElementById(i), say = t => { $('t').textContent = t; }, get = k => { try { return localStorage.getItem(k); } catch { return null; } }, set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const $ = i => document.getElementById(i), light = x => document.documentElement.style.setProperty('--dark', .82 * (1 - x)), say = t => { light(1); $('t').textContent = t; $('t').hidden = false; }, // words only when something is wrong
+     get = k => { try { return localStorage.getItem(k); } catch { return null; } }, set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   if (!window.DecompressionStream) return say('這個瀏覽器太舊，打不開這個頁面。請更新瀏覽器。');
   navigator.serviceWorker?.register('sw.js').catch(() => {});
   const box = await window.caches?.open('kanshan').catch(() => null), last = (() => { try { return JSON.parse(get('kanshan.v')); } catch { return null; } })(), kept = async v => { if (!v || !box) return false; for (const f of [v.c, ...v.d]) if (!await box.match(f)) return false; return true; };
@@ -34,12 +38,13 @@ p{margin:0}
     const all = [v.c, ...v.d], have = await Promise.all(all.map(f => box?.match(f))), size = all.reduce((a, f, i) => a + (have[i] ? 0 : v.n[i]), 0); let got = 0;
     return Promise.all(all.map(async (f, i) => {
       if (have[i]) return have[i].arrayBuffer(); const r = await fetch(f); if (!r.ok) throw r.status; const read = r.body.getReader(), bits = [];
-      for (;;) { const {done, value} = await read.read(); if (done) break; bits.push(value); got += value.length; const p = Math.min(1, got / size); $('sun').style.translate = `0 ${92 * (1 - p)}px`; if (size > 5e5) say(`下載中 ${Math.round(p * 100)}%`); }
+      for (;;) { const {done, value} = await read.read(); if (done) break; bits.push(value); got += value.length; if (!old) light(Math.min(1, got / size)); }
       const b = await new Blob(bits).arrayBuffer(); if (b.byteLength !== v.n[i]) throw 0; await box?.put(f, new Response(b)).catch(() => {}); return b;
     }));
   };
   const open = async v => Promise.all((await need(v)).map(b => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()));
   let text; try { text = await open(v); } catch (e) { console.error(e); try { if (!old) throw e; v = last; text = await open(v); } catch { return say('下載中斷了，請重新整理再試一次'); } }
+  if (!old) await new Promise(r => setTimeout(r, 600)); // let it grow quite light first
   set('kanshan.v', JSON.stringify(v)); if (location.hash) history.replaceState(null, '', location.pathname);
   if (box) for (const r of await box.keys()) if (![v.c, ...v.d].some(f => r.url.endsWith('/' + f))) box.delete(r);
   const [page, ...data] = text, html = page.split(/<!--part(\d)-->/).map((s, i) => i % 2 ? data[+s] : s).join(''); document.open(); document.write(html); document.close();
