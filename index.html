@@ -2,9 +2,9 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>看山台灣</title>
+<title>看山臺灣</title>
 <meta name="description" content="選一個地點，看看那裡望得見哪些山。台灣的 3D 衛星山景和星空。">
-<meta property="og:title" content="看山台灣">
+<meta property="og:title" content="看山臺灣">
 <meta property="og:description" content="選一個地點，看看那裡望得見哪些山。台灣的 3D 衛星山景和星空。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ikushouso.github.io/-/">
@@ -28,26 +28,24 @@ img{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-positi
 body::after{content:"";position:fixed;inset:0;background:#0d1838;mix-blend-mode:multiply;pointer-events:none;opacity:var(--dark,0);transition:opacity .7s linear}
 p{position:fixed;z-index:2;left:50%;bottom:max(12vh,60px);translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;margin:0;padding:12px 20px;border-radius:24px;background:#11161cef;text-align:center}
 .say{position:fixed;inset:0;z-index:1;text-align:center;color:#fff;text-shadow:0 1px 16px #0d1838b0;pointer-events:none;font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
-.say h1{position:absolute;inset:16% 0 auto;margin:0;padding:0 16px;font-size:clamp(27px,10vmin,62px);line-height:1.2;font-weight:600;letter-spacing:.16em;text-indent:.16em}
-.say small{display:block;margin-top:.7em;font-size:clamp(14px,.4em,21px);line-height:1.5;font-weight:400;letter-spacing:.04em;text-indent:.04em}
-.say div{position:absolute;inset:auto 0 max(8%,calc(env(safe-area-inset-bottom) + 26px));font-size:14px;font-variant-numeric:tabular-nums}
-.say i{display:block;position:relative;width:164px;height:3px;margin:9px auto 0;border-radius:2px;background:#ffffff4d;overflow:hidden}
+.say h1{position:absolute;inset:17% 0 auto;margin:0;padding:0 16px;font-size:clamp(30px,10.5vmin,66px);line-height:1.2;font-weight:600;letter-spacing:.18em;text-indent:.18em}
+.say i{position:absolute;left:50%;bottom:max(9%,calc(env(safe-area-inset-bottom) + 30px));width:164px;height:3px;margin-left:-82px;border-radius:2px;background:#ffffff4d;overflow:hidden}
 .say i::before{content:"";position:absolute;inset:0;border-radius:2px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--part,.35));transition:transform .25s linear}
-.say .busy i::before{transition:none;animation:pass 1.5s ease-in-out infinite}
+.say .busy::before{transition:none;animation:pass 1.5s ease-in-out infinite}
 @keyframes pass{from{transform:translateX(-36%) scaleX(.36)}to{transform:translateX(100%) scaleX(.36)}}
-@media (max-height:440px){.say h1{top:7%}.say small{margin-top:.35em}}
-@media (prefers-reduced-motion:reduce){.say .busy i::before{animation:none;transform:none;opacity:.7}}
+@media (max-height:440px){.say h1{top:9%}}
+@media (prefers-reduced-motion:reduce){.say .busy::before{animation:none;transform:none;opacity:.7}}
 [hidden]{display:none}
 </style>
 <script>try { if (!localStorage.getItem('kanshan.v')) document.documentElement.style.setProperty('--dark', .82); } catch {}</script>
 </head>
 <body>
 <picture><source media="(min-aspect-ratio:1/1)" srcset="dawn-l.webp"><img src="dawn-p.webp" alt="" fetchpriority="high"></picture>
-<div class="say"><h1>看山台灣<small>選一個地點，看看那裡望得見哪些山</small></h1><div id="n" class="busy"><span>正在載入</span><i></i></div></div>
+<div class="say"><h1>看山臺灣</h1><i id="n" class="busy" role="progressbar" aria-label="正在載入"></i></div>
 <p id="t" role="alert" hidden></p>
 <script>
 (async () => { // a small page that is there at once, brings the big one in pieces and keeps them, so that an update is a small download and it also opens without a signal
-  const $ = i => document.getElementById(i), light = x => { document.documentElement.style.setProperty('--dark', .82 * (1 - x)); $('n').className = ''; $('n').style.setProperty('--part', x); $('n').firstChild.textContent = `正在載入 ${Math.round(x * 100)}%`; }, // the picture grows light with the download
+  const $ = i => document.getElementById(i), light = x => { document.documentElement.style.setProperty('--dark', .82 * (1 - x)); $('n').className = ''; $('n').style.setProperty('--part', x); }, // the picture grows light with the download
      say = t => { light(1); $('n').hidden = true; $('t').textContent = t; $('t').hidden = false; }, // when something is wrong
      get = k => { try { return localStorage.getItem(k); } catch { return null; } }, set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   if (!window.DecompressionStream) return say('這個瀏覽器太舊，打不開這個頁面。請更新瀏覽器。');
@@ -67,7 +65,7 @@ p{position:fixed;z-index:2;left:50%;bottom:max(12vh,60px);translate:-50% 0;width
   let text; try { text = await open(v); } catch (e) { console.error(e); try { if (!old) throw e; v = last; text = await open(v); } catch { return say('下載中斷了，請重新整理再試一次'); } }
   if (!old) await new Promise(r => setTimeout(r, 600)); // let it grow quite light first
   set('kanshan.v', JSON.stringify(v)); if (location.hash) history.replaceState(null, '', location.pathname);
-  if (box) for (const r of await box.keys()) if (![v.c, ...v.d].some(f => r.url.endsWith('/' + f))) box.delete(r);
+  if (box) for (const r of await box.keys()) if (![v.c, ...v.d, ...v.x || []].some(f => r.url.endsWith('/' + f))) box.delete(r);
   const [page, ...data] = text, html = page.split(/<!--part(\d)-->/).map((s, i) => i % 2 ? data[+s] : s).join(''); window.dawn = document.querySelector('picture'); document.open(); document.write(html); document.close();
 })();
 </script>
